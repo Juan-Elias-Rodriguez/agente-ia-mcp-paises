@@ -10,6 +10,8 @@ El repositorio creció en tres entregas:
 
 La lógica de negocio de las entregas anteriores **no se tocó**: el host se apoya en ella a través del protocolo.
 
+**Curso completado** el 28 de diciembre de 2026. El certificado está en [`certificado/`](certificado/) y mis notas en [NOTAS.md](NOTAS.md). Notas obtenidas: Preentrega 1 94 %, Preentrega 2 96 %, Entrega final 91 %.
+
 ## Descripción del sistema
 
 ```
