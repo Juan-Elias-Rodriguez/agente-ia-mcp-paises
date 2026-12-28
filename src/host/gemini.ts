@@ -22,9 +22,9 @@ const ESPERAS_MS = [2000, 5000];
 const TIMEOUT_GEMINI_MS = 25_000;
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** 429/503 del servicio, o un corte por tiempo: casos en los que conviene probar de nuevo u otro modelo. */
+/** 429/500/503/504 del servicio, o un corte por tiempo: casos en los que conviene probar de nuevo u otro modelo. */
 function esTransitorio(error: unknown): boolean {
-  if (error instanceof ApiError) return error.status === 429 || error.status === 503;
+  if (error instanceof ApiError) return [429, 500, 503, 504].includes(error.status ?? 0);
   const texto = error instanceof Error ? `${error.name} ${error.message}`.toLowerCase() : "";
   return texto.includes("timeout") || texto.includes("timed out") || texto.includes("abort");
 }
