@@ -37,7 +37,7 @@ async function main() {
   if (herramientas.length === 0) throw new Error("El servidor MCP no expone herramientas.");
 
   // 3) Arma el agente con Gemini como motor de razonamiento.
-  const generar = crearGenerador(config.geminiApiKey, config.model, herramientas);
+  const generar = crearGenerador(config.geminiApiKey, [config.model, ...config.fallbackModels], herramientas);
   const agente = new Agent(generar, mcp, config.maxIterations);
 
   const apagar = async () => {

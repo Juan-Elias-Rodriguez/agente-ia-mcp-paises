@@ -5,11 +5,14 @@
 
 /** Modelo por defecto. Se puede cambiar con GEMINI_MODEL sin tocar el código. */
 export const DEFAULT_MODEL = "gemini-3.6-flash";
+/** Modelos de respaldo, en orden, si el principal está saturado. Se cambian con GEMINI_FALLBACK_MODELS (separados por coma). */
+export const DEFAULT_FALLBACK_MODELS = ["gemini-flash-latest", "gemini-3.5-flash"];
 
 export interface Config {
   geminiApiKey: string;
   restCountriesApiKey: string;
   model: string;
+  fallbackModels: string[];
   maxIterations: number;
   port: number;
 }
@@ -39,6 +42,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     geminiApiKey: env.GEMINI_API_KEY!.trim(),
     restCountriesApiKey: env.RESTCOUNTRIES_API_KEY!.trim(),
     model: env.GEMINI_MODEL?.trim() || DEFAULT_MODEL,
+    fallbackModels:
+      env.GEMINI_FALLBACK_MODELS === undefined
+        ? DEFAULT_FALLBACK_MODELS
+        : env.GEMINI_FALLBACK_MODELS.split(",").map((m) => m.trim()).filter(Boolean),
     maxIterations: entero(env.MAX_ITERATIONS, 5, "MAX_ITERATIONS", 1, 10),
     port: entero(env.PORT, 3000, "PORT", 1, 65535),
   };
