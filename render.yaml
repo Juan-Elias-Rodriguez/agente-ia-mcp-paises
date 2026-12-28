@@ -1,0 +1,23 @@
+# Configuración de despliegue en Render (https://render.com).
+# Crea un servicio web gratuito a partir de este repositorio.
+services:
+  - type: web
+    name: agente-ia-mcp-paises
+    runtime: node
+    plan: free
+    # "--include=dev" porque TypeScript (devDependency) hace falta para compilar.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_MODEL
+        value: gemini-3.6-flash
+      - key: MAX_ITERATIONS
+        value: "5"
+      # Secretas: NO van en el repositorio. Se cargan a mano en el panel de Render.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RESTCOUNTRIES_API_KEY
+        sync: false

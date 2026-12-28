@@ -4,3 +4,4 @@ dist/
 .env.*
 !.env.example
 evidencia*.txt
+scripts/guardar-clave-gemini.sh

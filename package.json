@@ -1,19 +1,25 @@
 {
   "name": "agente-ia-mcp-paises",
-  "version": "0.2.0",
-  "description": "Servidor MCP (stdio) que expone la capa de datos validada de países como herramienta para un agente de IA. Preentregas 1 y 2 del curso Construí tu propio agente de IA (con MCP y APIs).",
+  "version": "1.0.0",
+  "description": "Agente de IA en Node.js + TypeScript: host MCP (stdio) que descubre las herramientas del servidor de países y las usa con Gemini como motor de razonamiento. Proyecto del curso Construí tu propio agente de IA (con MCP y APIs).",
   "private": true,
   "type": "module",
   "scripts": {
-    "demo": "tsx src/demo.ts",
     "build": "tsc",
-    "start": "node dist/server.js",
-    "dev": "tsx src/server.ts",
+    "start": "node dist/index.js",
+    "chat": "node dist/index.js --cli",
+    "server": "node dist/server.js",
+    "dev": "tsx src/index.ts",
     "inspect": "npx @modelcontextprotocol/inspector node dist/server.js",
     "typecheck": "tsc --noEmit",
-    "probar": "node scripts/probar-servidor.mjs"
+    "test": "npm run build && node --test test/agente.test.mjs",
+    "probar": "node scripts/probar-servidor.mjs",
+    "modelos": "node scripts/listar-modelos.mjs",
+    "probar-gemini": "node scripts/probar-gemini.mjs",
+    "demo": "tsx src/demo.ts"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "zod": "^3.25.0"
   },
@@ -21,5 +27,8 @@
     "@types/node": "^22.0.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
