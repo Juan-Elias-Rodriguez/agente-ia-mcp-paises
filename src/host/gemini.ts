@@ -1,4 +1,4 @@
-import { ApiError, GoogleGenAI, type Content, type FunctionDeclaration } from "@google/genai";
+import { ApiError, GoogleGenAI, ThinkingLevel, type Content, type FunctionDeclaration } from "@google/genai";
 import { SYSTEM_PROMPT, type GenerateFn, type ModelCall, type ToolInfo } from "./agent.js";
 
 /**
@@ -52,6 +52,8 @@ export function crearGenerador(apiKey: string, models: string[], tools: ToolInfo
               systemInstruction: SYSTEM_PROMPT,
               tools: [{ functionDeclarations }],
               temperature: 0,
+              // Menos "razonamiento interno" = respuestas más rápidas (el agente solo elige herramientas y resume).
+              ...(model.startsWith("gemini-3") ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW } } : {}),
             },
           });
 
