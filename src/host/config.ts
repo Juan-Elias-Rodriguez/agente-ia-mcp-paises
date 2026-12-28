@@ -6,7 +6,7 @@
 /** Modelo por defecto. Se puede cambiar con GEMINI_MODEL sin tocar el código. */
 export const DEFAULT_MODEL = "gemini-3.6-flash";
 /** Modelos de respaldo, en orden, si el principal está saturado. Se cambian con GEMINI_FALLBACK_MODELS (separados por coma). */
-export const DEFAULT_FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-3.7-flash"];
+export const DEFAULT_FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-3.7-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"];
 
 export interface Config {
   geminiApiKey: string;

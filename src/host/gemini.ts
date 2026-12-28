@@ -19,7 +19,7 @@ export function aDeclaraciones(tools: ToolInfo[]): FunctionDeclaration[] {
 
 const ESPERAS_MS = [2000, 5000];
 /** Si un modelo no responde en este tiempo, se corta la llamada y se prueba el siguiente. */
-const TIMEOUT_GEMINI_MS = 25_000;
+const TIMEOUT_GEMINI_MS = 20_000;
 const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** 404 (modelo no disponible), 429/500/503/504 del servicio, o un corte por tiempo: conviene probar otro modelo o reintentar. */
