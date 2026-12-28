@@ -43,7 +43,7 @@ export async function connectMcp(restCountriesApiKey: string): Promise<McpConnec
     serverName: client.getServerVersion()?.name ?? "desconocido",
     list: () => tools,
     async call(name, args): Promise<ToolOutcome> {
-      const respuesta = await client.callTool({ name, arguments: args });
+      const respuesta = await client.callTool({ name, arguments: args }, undefined, { timeout: 20_000 });
       const contenido = Array.isArray(respuesta.content) ? respuesta.content : [];
       const texto = contenido
         .map((c) => (c && typeof c === "object" && "text" in c ? String((c as { text: unknown }).text) : ""))
